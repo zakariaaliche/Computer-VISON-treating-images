@@ -1,0 +1,121 @@
+================================================================================
+  MASTER INFORMATIQUE VISUELLE — VISION PAR ORDINATEUR
+  TP n°3 — Exercice 1 : Calibration de la caméra
+  Année universitaire 2025/2026
+================================================================================
+
+1. Objectif (selon l’énoncé)
+----------------------------
+Mettre en œuvre le programme de calibration prenant en entrée une série d’images
+d’une grille (échiquier) obtenues par déplacement relatif caméra / plateau, afin
+d’estimer :
+  • la matrice de calibration K (paramètres intrinsèques : fx, fy, cx, cy) ;
+  • les coefficients de distorsion ;
+  • les paramètres extrinsèques par vue (vecteurs de rotation rvec et de
+    translation tvec entre le repère de la grille et le repère caméra).
+
+L’énoncé demande ensuite de discuter les résultats obtenus.
+
+2. Matériel et données utilisées
+---------------------------------
+  • Images : série photographique (fichiers IMG_4450.jpg à IMG_4471.jpg)
+    correspondant aux 22 configurations décrites dans measures.txt ; une image
+    supplémentaire (IMG_4472.jpg) a été utilisée comme vue additionnelle sans
+    ligne dans measures.txt.
+  • Motif de calibration : grille planaire type échiquier avec 7×9 coins
+    internes (inner corners), détectés avec cv2.findChessboardCorners puis
+    affinés avec cv2.cornerSubPix.
+  • Taille d’image utilisée pour la calibration : 4032 × 2268 pixels.
+  • Mesures expérimentales : fichier measures.txt (déplacements Δx, Δy, Δz
+    et angle), associés à chaque photo par ordre pour le compte rendu du
+    protocole.
+
+3. Méthode (chaîne OpenCV — conforme au fascicule TP)
+------------------------------------------------------
+  1) Conversion en niveaux de gris.
+  2) Détection des coins : findChessboardCorners avec options accélérant le
+     rejet des images sans plateau (CALIB_CB_FAST_CHECK) et améliorant le
+     contraste (CALIB_CB_ADAPTIVE_THRESH, CALIB_CB_NORMALIZE_IMAGE), sur une
+     version réduite de l’image pour la rapidité, puis remise à l’échelle des
+     coordonnées.
+  3) Affinement sous-pixel : cornerSubPix (fenêtre 11×11, critère EPS + MAX_ITER).
+  4) Calibration multi-vues : calibrateCamera, qui fournit K, les coefficients
+     de distorsion, et pour chaque vue un couple (rvec, tvec).
+  5) Contrôle de qualité : erreur de reprojection par vue (projectPoints +
+     comparaison aux coins observés) et RMS global.
+
+4. Résultats numériques principaux
+-----------------------------------
+Rappel : la taille de case utilisée dans le modèle 3D des coins est fixée à
+1,0 unité (mètre « logique ») ; les translations tvec sont donc exprimées dans
+ce même système d’unités du motif, pas en millimètres absolus sans échelle réelle
+des carreaux.
+
+4.1 Erreurs de reprojection
+  • RMS global renvoyé par calibrateCamera : 0,833 px (environ).
+  • Moyenne des RMS par vue : 0,794 px.
+  • Écart-type des RMS par vue : 0,249 px.
+
+Ces valeurs indiquent une bonne cohérence globale : en pratique, une erreur
+moyenne inférieure à environ 1 pixel sur des images de plusieurs milliers de
+pixels est généralement considérée comme satisfaisante pour un TP de calibration
+avec smartphone / caméra grand angle.
+
+4.2 Matrice intrinsèque K (approximation arrondie)
+        | fx  0  cx |
+    K = | 0  fy  cy |
+        | 0   0   1 |
+
+  fx ≈ 3024 px,   fy ≈ 3022 px
+  cx ≈ 1972 px,   cy ≈ 1172 px
+
+Commentaire : fx et fy sont très proches, ce qui est cohérent avec des pixels
+presque carrés ; le point principal (cx, cy) se situe dans la zone centrale de
+l’image (4032×2268), ce qui est attendu pour une caméra mobile.
+
+4.3 Distorsion
+  Coefficients (k1, k2, p1, p2, k3) :
+  k1 ≈ 0,070 ; k2 ≈ 1,894 ; p1 ≈ 0,019 ; p2 ≈ −0,003 ; k3 ≈ −13,746.
+
+Commentaire : sur objectifs grand angle, les termes radiaux d’ordre supérieur
+peuvent prendre des valeurs élevées ; l’important est que l’erreur de
+reprojection reste faible, ce qui est le cas ici.
+
+4.4 Extrinsèques
+  Pour chaque vue i, le couple (rvec_i, tvec_i) estime la pose du repère de la
+  grille dans le repère caméra (voir fascicule : passage du repère objet vers le
+  repère caméra). Les valeurs détaillées figurent dans calibration_report.txt.
+
+4.5 Dispersion par vue
+  Les RMS par image s’étendent d’environ 0,39 px à environ 1,25 px (les vues
+  les plus défavorables peuvent correspondre à un flou, une exposition, ou une
+  pose plus extrême). L’écart-type modéré (≈ 0,25 px) montre qu’aucune vue ne
+  dégrade fortement l’ensemble.
+
+5. Discussion
+--------------
+  • Le pipeline reproduit fidèlement la chaîne recommandée dans le TP
+    (détection, cornerSubPix, calibrateCamera, discussion via erreur de
+    reprojection).
+  • Les mesures de measures.txt documentent le déplacement du dispositif tel
+    que réalisé en séance ; elles ne sont pas injectées comme contraintes
+    géométriques supplémentaires dans calibrateCamera (modèle standard : même
+    grille 3D dans le repère objet pour toutes les vues). Les extrinsèques
+    estimés (rvec, tvec) décrivent quant à eux la pose effective du plateau
+    par rapport à la caméra pour chaque prise de vue.
+  • La calibration est jugée utilisable pour la suite du TP (correction de
+    distorsion, géométrie épipolaire, etc.) tant que la même focale / zoom est
+    conservé.
+
+6. Conclusion
+-------------
+La calibration multi-vues sur grille 7×9 produit des paramètres intrinsèques
+et de distorsion cohérents avec une caméra type smartphone, et des erreurs de
+reprojection moyennes inférieures à 1 pixel. Les résultats sont exportés dans
+calibration_report.txt (détail par vue) et sous forme de fichiers .npy dans le
+dossier camera_params/ ; des images annotées (coins + légendes) sont disponibles
+dans camera_params/previews/.
+
+================================================================================
+Fichiers associés : calibration_report.txt, measures.txt, calibrate_camera.py
+================================================================================

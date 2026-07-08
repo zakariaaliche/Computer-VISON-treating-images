@@ -1,0 +1,158 @@
+Camera calibration report
+============================================================
+Image size (calibration): 4032 x 2268 px
+Checkerboard inner corners: 7 (cols) x 9 (rows)
+Square size (object units): 1.0 m
+
+Global RMS reprojection (OpenCV calibrateCamera): 0.832591 px
+Mean per-view RMS reprojection: 0.794410 px
+Std dev per-view RMS: 0.249244 px
+
+Camera matrix K (intrinsics)
+[[3024.065091    0.       1971.741611]
+ [   0.       3022.253099 1172.262077]
+ [   0.          0.          1.      ]]
+
+Distortion coefficients (k1, k2, p1, p2, k3, ...)
+[[  0.070416   1.893841   0.018613  -0.002771 -13.745718]]
+
+Per-view details
+------------------------------------------------------------
+  [1] IMG_4450.jpg
+      measures.txt photo 1: dx=0.0000 dy=1.6400 dz=0.7300 m angle=0.0 deg
+      RMS reprojection: 0.470992 px
+      rvec (rad): [-0.0561   0.18297  3.10764]
+      tvec: [ 1.29013  5.37183 29.88704]
+
+  [2] IMG_4451.jpg
+      measures.txt photo 2: dx=-0.3300 dy=1.6400 dz=0.7300 m angle=0.0 deg
+      RMS reprojection: 0.773943 px
+      rvec (rad): [-0.09625 -0.48456 -0.00843]
+      tvec: [-4.0972  -3.50222 35.08666]
+
+  [3] IMG_4452.jpg
+      measures.txt photo 3: dx=-0.6600 dy=1.6400 dz=0.7300 m angle=0.0 deg
+      RMS reprojection: 0.919345 px
+      rvec (rad): [-0.07384 -1.00785  0.01018]
+      tvec: [-9.54059 -4.92208 43.08049]
+
+  [4] IMG_4453.jpg
+      measures.txt photo 4: dx=0.0000 dy=1.6400 dz=0.7300 m angle=45.0 deg
+      RMS reprojection: 0.462214 px
+      rvec (rad): [-0.06195  0.50255  3.08513]
+      tvec: [ 0.35282  2.9483  43.52419]
+
+  [5] IMG_4454.jpg
+      measures.txt photo 5: dx=-0.3300 dy=1.6400 dz=0.7300 m angle=45.0 deg
+      RMS reprojection: 0.698237 px
+      rvec (rad): [-0.36963 -0.61072  0.08087]
+      tvec: [-7.08915 -1.05146 47.64256]
+
+  [6] IMG_4455.jpg
+      measures.txt photo 6: dx=-0.6600 dy=1.6400 dz=0.7300 m angle=45.0 deg
+      RMS reprojection: 0.782075 px
+      rvec (rad): [-0.28641 -0.88173  0.1154 ]
+      tvec: [-5.57165 -3.20679 52.87247]
+
+  [7] IMG_4456.jpg
+      measures.txt photo 7: dx=0.0000 dy=1.6400 dz=0.4000 m angle=0.0 deg
+      RMS reprojection: 0.699954 px
+      rvec (rad): [-0.13836 -0.04239 -0.02251]
+      tvec: [-4.47387 -3.37359 23.28765]
+
+  [8] IMG_4457.jpg
+      measures.txt photo 8: dx=-0.3300 dy=1.6400 dz=0.4000 m angle=0.0 deg
+      RMS reprojection: 1.092414 px
+      rvec (rad): [-0.12239 -0.65327 -0.0112 ]
+      tvec: [-5.85149 -4.16608 26.3455 ]
+
+  [9] IMG_4458.jpg
+      measures.txt photo 9: dx=-0.6600 dy=1.6400 dz=0.4000 m angle=0.0 deg
+      RMS reprojection: 1.252530 px
+      rvec (rad): [-0.09256 -1.00462  0.03549]
+      tvec: [-2.35214 -4.13431 33.0943 ]
+
+  [10] IMG_4459.jpg
+      measures.txt photo 10: dx=0.0000 dy=1.6400 dz=0.4000 m angle=45.0 deg
+      RMS reprojection: 0.951265 px
+      rvec (rad): [-0.53345 -0.09994 -0.00688]
+      tvec: [-4.57034 -3.56085 31.46797]
+
+  [11] IMG_4460.jpg
+      measures.txt photo 11: dx=-0.3300 dy=1.6400 dz=0.4000 m angle=45.0 deg
+      RMS reprojection: 1.146615 px
+      rvec (rad): [-0.46619 -0.73427  0.1858 ]
+      tvec: [-2.541   -4.7622  35.12567]
+
+  [12] IMG_4461.jpg
+      measures.txt photo 12: dx=-0.6600 dy=1.6400 dz=0.4000 m angle=45.0 deg
+      RMS reprojection: 1.070565 px
+      rvec (rad): [-0.36776 -1.06025  0.19602]
+      tvec: [-2.15376 -3.37342 43.27732]
+
+  [13] IMG_4462.jpg
+      measures.txt photo 13: dx=0.3300 dy=1.6400 dz=0.7300 m angle=0.0 deg
+      RMS reprojection: 0.406121 px
+      rvec (rad): [-0.09211  0.23877 -0.04616]
+      tvec: [-0.64749 -5.49995 45.23001]
+
+  [14] IMG_4463.jpg
+      measures.txt photo 14: dx=0.6600 dy=1.6400 dz=0.7300 m angle=0.0 deg
+      RMS reprojection: 0.566274 px
+      rvec (rad): [-0.11335  0.61475 -0.06422]
+      tvec: [ 0.43333 -4.62308 52.27349]
+
+  [15] IMG_4464.jpg
+      measures.txt photo 15: dx=0.0000 dy=1.6400 dz=0.4000 m angle=0.0 deg
+      RMS reprojection: 0.835123 px
+      rvec (rad): [-0.21678  0.0038  -0.02977]
+      tvec: [-3.23762 -3.50473 24.36153]
+
+  [16] IMG_4465.jpg
+      measures.txt photo 16: dx=0.3300 dy=1.6400 dz=0.4000 m angle=0.0 deg
+      RMS reprojection: 1.025656 px
+      rvec (rad): [-0.19295  0.67523 -0.10021]
+      tvec: [-1.67895 -2.83966 33.31765]
+
+  [17] IMG_4466.jpg
+      measures.txt photo 17: dx=0.6600 dy=1.6400 dz=0.4000 m angle=0.0 deg
+      RMS reprojection: 0.901686 px
+      rvec (rad): [-0.1592   0.937   -0.10814]
+      tvec: [ 2.85622 -1.74007 46.96185]
+
+  [18] IMG_4467.jpg
+      measures.txt photo 18: dx=0.3300 dy=1.6400 dz=0.4000 m angle=45.0 deg
+      RMS reprojection: 0.952752 px
+      rvec (rad): [-0.42007 -0.01822 -0.03339]
+      tvec: [-4.49764 -3.04575 27.91365]
+
+  [19] IMG_4468.jpg
+      measures.txt photo 19: dx=0.6600 dy=1.6400 dz=0.4000 m angle=45.0 deg
+      RMS reprojection: 1.005064 px
+      rvec (rad): [-0.35249  0.55571 -0.14346]
+      tvec: [-5.93521 -0.64077 37.53606]
+
+  [20] IMG_4469.jpg
+      measures.txt photo 20: dx=0.0000 dy=1.7200 dz=0.7300 m angle=0.0 deg
+      RMS reprojection: 0.783078 px
+      rvec (rad): [-0.28868  0.77364 -0.1533 ]
+      tvec: [-3.19873  1.12692 51.259  ]
+
+  [21] IMG_4470.jpg
+      measures.txt photo 21: dx=0.3300 dy=1.7200 dz=0.7300 m angle=0.0 deg
+      RMS reprojection: 0.389792 px
+      rvec (rad): [ 0.00286 -0.05142 -0.03477]
+      tvec: [-3.6094  -2.70096 41.61624]
+
+  [22] IMG_4471.jpg
+      measures.txt photo 22: dx=0.6600 dy=1.7200 dz=0.7300 m angle=0.0 deg
+      RMS reprojection: 0.427483 px
+      rvec (rad): [-0.0424   0.35249 -0.04407]
+      tvec: [-2.81105 -1.73949 46.62281]
+
+  [23] IMG_4472.jpg
+      RMS reprojection: 0.658254 px
+      rvec (rad): [-0.0447   0.62482 -0.05221]
+      tvec: [-6.46361 -0.41847 54.01272]
+
+End of report
